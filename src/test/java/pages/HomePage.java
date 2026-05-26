@@ -17,13 +17,13 @@ public class HomePage extends BasePage {
     }
 
     public int getProductCount() {
-        List<WebElement> products = driver.findElements(inventoryItems);
+        List<WebElement> products = waitForElementsVisible(inventoryItems);
         logger.info("Product count displayed: {}", products.size());
         return products.size();
     }
 
     public boolean hasProductName() {
-        List<WebElement> productNames = driver.findElements(inventoryNames);
+        List<WebElement> productNames = waitForElementsVisible(inventoryNames);
         logger.info("Product name count displayed: {}", productNames.size());
 
         if (productNames.isEmpty()) {

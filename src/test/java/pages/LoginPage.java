@@ -16,17 +16,17 @@ public class LoginPage extends BasePage {
 
     public void enterUsername(String username) {
         logger.info("Entering username: {}", username);
-        driver.findElement(usernameInput).sendKeys(username);
+        waitForElementVisible(usernameInput).sendKeys(username);
     }
 
     public void enterPassword(String password) {
         logger.info("Entering password");
-        driver.findElement(passwordInput).sendKeys(password);
+        waitForElementVisible(passwordInput).sendKeys(password);
     }
 
     public void clickLoginButton() {
         logger.info("Clicking login button");
-        driver.findElement(loginButton).click();
+        waitForElementClickable(loginButton).click();
     }
 
     public HomePage loginSuccessfully(String username, String password) {
@@ -47,7 +47,7 @@ public class LoginPage extends BasePage {
     }
 
     public String getErrorMsg() {
-        String errorMessage = driver.findElement(errorMsg).getText();
+        String errorMessage = waitForElementVisible(errorMsg).getText();
         logger.info("Login error message: {}", errorMessage);
         return errorMessage;
     }
